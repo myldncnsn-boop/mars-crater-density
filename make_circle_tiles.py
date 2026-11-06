@@ -39,7 +39,7 @@ def tile_boundary(lat0: int, lon0: int):
 
 def circle_boundary(center_lat, center_lon, radius_km, n_vertices=72):
     """Returns (lon, lat) vertices of a circle, closed like tile_boundary."""
-    az = np.linspace(0, 360, n_vertices, endpoint=False)   # directions around the circle
+    az = (-np.linspace(0, 360, n_vertices, endpoint=False)) % 360   # directions around the circle
     lons, lats, _ = GEOD.fwd(
         np.full(n_vertices, center_lon),
         np.full(n_vertices, center_lat),

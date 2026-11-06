@@ -49,6 +49,7 @@ def craters_within(center_lat, center_lon, radius_km):
 
     # Stage 3: keep only craters truly inside the radius
     return cand[dist_m <= radius_km * 1000]
+
 def craters_within_bruteforce(center_lat, center_lon, radius_km):
     """Slow reference version: exact distance to every crater. Used only to verify."""
     n = len(craters_df)

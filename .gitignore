@@ -23,3 +23,8 @@ Catalog_Mars_Release_*.csv
 # Keep only the aggregated CSV(s)
 *.csv
 !mars_age_tiles_agg_run2.csv
+tiles_adaptive/
+build_errors.log
+old_tests/
+run2_log.txt
+.vscode/
