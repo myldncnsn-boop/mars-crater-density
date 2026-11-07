@@ -28,3 +28,4 @@ build_errors.log
 old_tests/
 run2_log.txt
 .vscode/
+run_adaptive/
