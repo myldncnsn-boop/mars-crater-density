@@ -5,6 +5,7 @@ Estimates Mars surface ages from crater densities over the whole planet and maps
 There are two pipelines in this repo:
 
 Original: Fixed 5° x 5° lat/lon tiles 
+
 Adaptive circles: Centroids are dispersed roughly evenly, and circles grow from these centroids starting at 100km, and are capped at 250km, stopping once they contain at least 50 craters.  
 
 # New Files Descriptions
