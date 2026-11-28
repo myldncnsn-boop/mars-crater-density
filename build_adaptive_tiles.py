@@ -17,7 +17,7 @@ import traceback
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-os.chdir(PROJECT_ROOT)  # catalog CSV is loaded by relative path in the imported modules
+os.chdir(PROJECT_ROOT)  # catalog csv is loaded by relative path in the imported modules
 
 from make_circle_tiles import hex_grid, write_circle_scc  # noqa: E402
 from Craters_loop import crater_loop  # noqa: E402

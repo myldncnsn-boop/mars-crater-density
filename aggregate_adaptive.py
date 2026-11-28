@@ -11,7 +11,7 @@ print(f"[info] Found {len(files)} CSV(s). Showing up to 10:")
 for p in files[:10]:
     print("  -", p)
 
-# columns we keep (first 19, up to 'Source')
+# columns kept
 keep_cols = ["Name","Area","Binning","d_min","d_max","Method","Resurf","N","N_event",
              "Age","Age-","Age+","a0","a0-","a0+","N(1)","N(1)-","N(1)+","Source"]
 
@@ -30,18 +30,18 @@ for path in files:
             # Skip the first two preface lines
             next(r, None)
             next(r, None)
-            # Read header line (we won't rely on its length, we’ll slice)
+            # Read header line 
             header = next(r, None)
             if header is None:
                 continue
-            # Read all remaining data rows (usually just 1)
+            # Read all remaining data rows
             for row in r:
                 if not row:
                     continue
-                # Take only the first 19 fields (through 'Source')
+                # Take only the first 19 fields 
                 row19 = row[:19]
                 if len(row19) < 19:
-                    # malformed row; skip
+                    # malformed row
                     continue
                 rec = dict(zip(keep_cols, row19))
                 # Attach centroid + stable tile id

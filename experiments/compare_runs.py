@@ -1,6 +1,6 @@
 import duckdb
 
-# Query 1: overall rates per starting radius
+# (Query 1) overall rates per starting radius
 q1 = """
 SELECT run_id,
        COUNT(*)               AS n,
@@ -12,7 +12,7 @@ GROUP BY run_id
 ORDER BY run_id
 """
 
-# Query 2: overshoot rate among points that grew (final count above 75)
+# (Query 2) overshoot rate among points that grew 
 q2 = """
 SELECT run_id,
        COUNT(*)                     AS n_grew,
@@ -23,7 +23,7 @@ GROUP BY run_id
 ORDER BY run_id
 """
 
-# Query 3: circle size per run (what a smaller start buys you)
+# (Query 3) circle size per run 
 q3 = """
 SELECT run_id,
        AVG(final_radius)    AS mean_final_radius,
@@ -34,7 +34,7 @@ GROUP BY run_id
 ORDER BY run_id
 """
 
-# Query 4: self-join on point_id. Same point, start 60 vs start 100.
+# (Query 4) self-join on point_id.
 # Which points hit the cap from a 60 km start but not from a 100 km start?
 q4 = """
 SELECT a.point_id,

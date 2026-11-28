@@ -25,7 +25,7 @@ A_EQUAT = 3396.19
 B_POLAR = 3376.20
 GEOD = Geod(a=A_EQUAT*1000, b=B_POLAR*1000)   # metres -> pyproj
 
-# --- helper functions ---
+# helper functions
 
 def tile_boundary(lat0: int, lon0: int):
     """Returns the five (lon,lat) vertices that close the square tile."""
@@ -70,9 +70,9 @@ def hex_grid(spacing_km=150.0, R=3389.5):
     pts = []
     for i, lat in enumerate(lats):
         circumference = 2 * np.pi * R * np.cos(np.radians(lat))
-        n = max(1, int(np.ceil(circumference / spacing_km)))   # dots in this ring (1 at a pole)
+        n = max(1, int(np.ceil(circumference / spacing_km)))   # dots in this ring 
         step = 360 / n
-        offset = step / 2 if i % 2 else 0                # shift every other row: honeycomb
+        offset = step / 2 if i % 2 else 0                # shift every other row
         lons = (offset + step * np.arange(n) + 180) % 360 - 180
         pts += [(float(lat), float(lon)) for lon in lons]
     return pts
@@ -124,7 +124,7 @@ def write_circle_scc(center_lat, center_lon, radius_km, craters, out_dir=OUT_DIR
     fname.write_text("\n".join(header + bnd + crater_block + crater_rows), encoding="utf-8")
     return fname, area
 
-# --- main loop ---
+# main loop 
 if __name__ == "__main__":
 
     today = date.today().strftime("%d.%m.%Y")
@@ -139,7 +139,6 @@ if __name__ == "__main__":
         # filename with centroid coordinates
         fname = OUT_DIR / f"tile_lat{lat_c:+07.2f}_lon{lon_c:+08.2f}.scc"
 
-        # ---- header ---------------------------------------------------
         header = [
             "# Spatial crater count",
             "#",
@@ -159,13 +158,13 @@ if __name__ == "__main__":
             "#",
         ]
 
-        # ---- polygon vertices ----------------------------------------
+        # polygon vertices
         bnd = [
             f"{i+1}\t1\text\t{lon:.12f}\t{lat:.12f}"
             for i, (lon, lat) in enumerate(tile_boundary(lat0, lon0))
         ] + ["}"]
 
-        # ---- crater diameters section --------------------------------
+        # crater diameters section
         crater_block = [
             "#",
             f"Total_area = {area:.11f} <km^2>",
@@ -183,7 +182,7 @@ if __name__ == "__main__":
             + ["}"]
         )
 
-        # ---- write file ----------------------------------------------
+        #  write file 
         fname.write_text(
             "\n".join(header + bnd + crater_block + crater_rows),
             encoding="utf-8"

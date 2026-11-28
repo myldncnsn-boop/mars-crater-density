@@ -1,3 +1,39 @@
-# mars-crater-density
+# Overview  
 
-use run_2
+Estimates Mars surface ages from crater densities over the whole planet and maps them. Craters from the Mars crater catalog in this repo (1 km and larger) are grouped into spatial regions, each region is run through Craterstats to fit a model age, and the ages are aggregated and plotted.
+
+There are two pipelines in this repo:
+
+Original: Fixed 5° x 5° lat/lon tiles 
+Adaptive circles: Centroids are dispersed roughly evenly, and circles grow from these centroids starting at 100km, and are capped at 250km, stopping once they contain at least 50 craters.  
+
+# New Files Descriptions
+
+Craters_loop.py 
+ - The looping system that starts at 100km, and is capped at 250, stopping when the circle contains at least 50 craters. Returns crater density, a label (insufficient vs sufficient), a final radius, and the crater count
+ - looping done with crater_loop(lat, lon)
+Craters_query.py
+- loads crater catalog
+- provides craters_within(lat,lon,radius_km), which returns all the craters inside a circle using a KD-tree search followed by an exact distance check on the mars ellipsoid
+- also contains loop_Area, which returns a circles area
+make_circle_tiles.py
+- helper module, builds grid of circle centers, draws each circle as polygon, writes .scc files that craterstats reads
+- used by build_adaptive_tiles.py
+build_adaptive_tiles.py
+- runs crater_loop on every centroid
+run_adaptive.sh
+- runs craterstats on every circle in parallel, writes the fits to run_adaptive/, putting failed circles in run_adaptive/failed_tiles.log
+aggregate_adaptive.py
+- merges per circle craterstats results into one table (mars_age_circles_agg_adaptive.csv)
+csv_to_gpkg_adaptive.ipynb
+- reads the table, flags circles w/ fewer than 10 craters, reprojects to equal earth, plots the heatmap
+- saves mars_age_circles_points.gpkg
+
+# How To Run
+
+Run these in order:
+
+1. python build_adaptive_tiles.py
+2. ./run_adaptive.sh
+3. python aggregate_adaptive.py run_adaptive
+4. all cells in csv_to_gpkg_adaptive.ipynb

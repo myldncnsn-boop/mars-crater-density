@@ -14,7 +14,7 @@ craters_df = craters_df.dropna(subset=["LAT_CIRC_IMG", "LON_CIRC_IMG", "DIAM_CIR
 # Mars ellipsoid (IAU-2000, km)
 A_EQUAT = 3396.19
 B_POLAR = 3376.20
-GEOD = Geod(a=A_EQUAT*1000, b=B_POLAR*1000)   # metres -> pyproj
+GEOD = Geod(a=A_EQUAT*1000, b=B_POLAR*1000)   
 
 #convert coords to xyz for cKDTree
 def lat_lon_to_xyz(lat, lon):
@@ -39,7 +39,7 @@ def craters_within(center_lat, center_lon, radius_km):
     if len(indices) == 0:
         return craters_df.iloc[0:0]
 
-    # Stage 2: exact geodesic distance on the Mars ellipsoid (lon first, then lat)
+    # Stage 2: exact geodesic distance on the Mars ellipsoid
     cand = craters_df.iloc[indices]
     n = len(cand)
     _, _, dist_m = GEOD.inv(
@@ -47,7 +47,7 @@ def craters_within(center_lat, center_lon, radius_km):
         cand["LON_CIRC_IMG"].to_numpy(), cand["LAT_CIRC_IMG"].to_numpy(),
     )
 
-    # Stage 3: keep only craters truly inside the radius
+    # Stage 3: keep only craters inside the radius
     return cand[dist_m <= radius_km * 1000]
 
 def craters_within_bruteforce(center_lat, center_lon, radius_km):
